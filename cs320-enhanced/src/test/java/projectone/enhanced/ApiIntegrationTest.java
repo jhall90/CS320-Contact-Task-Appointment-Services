@@ -274,4 +274,43 @@ class ApiIntegrationTest {
 
         mvc.perform(auth(delete("/api/appointments/A1"), token)).andExpect(status().isNoContent());
     }
+    
+    @Test
+    void taskReadListAndDelete() throws Exception {
+        String token = newUserToken();
+        mvc.perform(auth(post("/api/tasks"), token)
+                .content("{\"taskId\":\"T1\",\"name\":\"Milestone Two\",\"description\":\"Enhance CS 320\"}"))
+                .andExpect(status().isCreated());
+
+        mvc.perform(auth(get("/api/tasks/T1"), token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.taskId").value("T1"));
+
+        mvc.perform(auth(get("/api/tasks"), token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)));
+
+        mvc.perform(auth(delete("/api/tasks/T1"), token)).andExpect(status().isNoContent());
+        mvc.perform(auth(get("/api/tasks/T1"), token)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void appointmentReadListAndDelete() throws Exception {
+        String token = newUserToken();
+        String future = LocalDateTime.now().plusDays(30).withNano(0).toString();
+        mvc.perform(auth(post("/api/appointments"), token)
+                .content("{\"appointmentId\":\"A1\",\"appointmentDate\":\"" + future + "\",\"description\":\"Dentist\"}"))
+                .andExpect(status().isCreated());
+
+        mvc.perform(auth(get("/api/appointments/A1"), token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.appointmentId").value("A1"));
+
+        mvc.perform(auth(get("/api/appointments"), token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)));
+
+        mvc.perform(auth(delete("/api/appointments/A1"), token)).andExpect(status().isNoContent());
+        mvc.perform(auth(get("/api/appointments/A1"), token)).andExpect(status().isNotFound());
+    }
 }
