@@ -1,6 +1,6 @@
 # Contact, Task, and Appointment REST API (Enhanced)
 
-Enhanced version of my CS 320 Project One for the CS 499 Capstone at Southern New Hampshire University (Milestone Two, Software Design and Engineering). The original three in-memory Java services are rebuilt as a layered Spring Boot REST API with validation, consistent error responses, and JWT-based security.
+Enhanced version of my CS 320 Project One for the CS 499 Capstone at Southern New Hampshire University (Milestone Two, Software Design and Engineering). The original three in-memory Java services are rebuilt as a layered Spring Boot REST API with validation, consistent error responses, and JWT-based security. The original version is preserved at the [v1.0-original tag](https://github.com/jhall90/CS320-Contact-Task-Appointment-Services/tree/v1.0-original), and the final version with instructor feedback applied is at the [v2.1-final tag](https://github.com/jhall90/CS320-Contact-Task-Appointment-Services/tree/v2.1-final).
 
 ## Overview
 
@@ -76,7 +76,7 @@ From the `cs320-enhanced` folder:
 mvn test
 ```
 
-All 47 tests should pass. The code coverage report is saved to `target/site/jacoco/index.html`.
+All 49 tests should pass. The code coverage report is saved to `target/site/jacoco/index.html`.
 
 ## Running the API
 
